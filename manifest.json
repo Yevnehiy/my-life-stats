@@ -1,0 +1,22 @@
+{
+  "name": "Моє Життя — Статистика",
+  "short_name": "Моє Життя",
+  "description": "Відстежуйте звички, здоров'я, фінанси та час",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5F5F5",
+  "theme_color": "#6C63FF",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

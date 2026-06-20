@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6C63FF" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Моє Життя — Звички</title>
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="header">
+      <h1 id="page-title">✅ Звички</h1>
+      <div class="header-right">
+        <span class="date" id="today-date"></span>
+        <button class="theme-toggle" id="theme-toggle">🌙</button>
+      </div>
+    </header>
+
+    <!-- ── СЬОГОДНІ ── -->
+    <section id="tab-today" class="tab-section">
+
+      <div class="progress-card">
+        <div class="progress-info">
+          <span id="done-count">0</span> / <span id="total-count">0</span> виконано
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-pct" id="progress-pct">0%</div>
+      </div>
+
+      <div id="habits-list"></div>
+
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon">🌱</div>
+        <p>Ще немає звичок.<br/>Натисни <strong>+</strong> щоб додати першу!</p>
+      </div>
+
+    </section>
+
+    <!-- ── КАЛЕНДАР ── -->
+    <section id="tab-calendar" class="tab-section hidden">
+      <h2 class="section-title">📅 Останні 7 днів</h2>
+      <div id="week-list"></div>
+      <h2 class="section-title mt">🗓 Останні 30 днів</h2>
+      <div id="month-list"></div>
+    </section>
+
+    <!-- ── СТАТИСТИКА ── -->
+    <section id="tab-stats" class="tab-section hidden">
+      <h2 class="section-title">📊 Прогрес звичок</h2>
+      <p class="ring-hint">Кільце = твій серія відносно 66 днів (наукова норма)</p>
+      <div class="stats-grid" id="stats-grid"></div>
+      <h2 class="section-title mt">🔬 Наука про звички</h2>
+      <div id="science-list"></div>
+    </section>
+
+    <button class="fab" id="add-btn">＋</button>
+
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="today">
+        <span class="nav-icon">✅</span>
+        <span class="nav-label">Сьогодні</span>
+      </button>
+      <button class="nav-btn" data-tab="calendar">
+        <span class="nav-icon">📅</span>
+        <span class="nav-label">Календар</span>
+      </button>
+      <button class="nav-btn" data-tab="stats">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Статистика</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Modal: Додати / Редагувати -->
+  <div class="modal-overlay" id="modal-add">
+    <div class="modal">
+      <h2 id="modal-add-title">Нова звичка</h2>
+
+      <label>Назва</label>
+      <input type="text" id="habit-name" placeholder="Наприклад: Пити воду" maxlength="40" />
+
+      <label>Іконка</label>
+      <div class="emoji-picker" id="emoji-picker">
+        <span class="emoji-opt selected" data-emoji="💧">💧</span>
+        <span class="emoji-opt" data-emoji="🏃">🏃</span>
+        <span class="emoji-opt" data-emoji="📚">📚</span>
+        <span class="emoji-opt" data-emoji="🧘">🧘</span>
+        <span class="emoji-opt" data-emoji="🍎">🍎</span>
+        <span class="emoji-opt" data-emoji="😴">😴</span>
+        <span class="emoji-opt" data-emoji="💪">💪</span>
+        <span class="emoji-opt" data-emoji="✍️">✍️</span>
+        <span class="emoji-opt" data-emoji="🎯">🎯</span>
+        <span class="emoji-opt" data-emoji="🚴">🚴</span>
+        <span class="emoji-opt" data-emoji="🧹">🧹</span>
+        <span class="emoji-opt" data-emoji="💊">💊</span>
+        <span class="emoji-opt" data-emoji="🚶">🚶</span>
+        <span class="emoji-opt" data-emoji="📵">📵</span>
+        <span class="emoji-opt" data-emoji="🌅">🌅</span>
+        <span class="emoji-opt" data-emoji="🥗">🥗</span>
+      </div>
+
+      <label>Ціль на день</label>
+      <select id="habit-goal">
+        <option value="1">1 раз</option>
+        <option value="2">2 рази</option>
+        <option value="3">3 рази</option>
+        <option value="5">5 разів</option>
+        <option value="8">8 разів (склянки води тощо)</option>
+      </select>
+
+      <label>Нагадування (час)</label>
+      <input type="time" id="habit-reminder" />
+
+      <div class="modal-buttons">
+        <button class="btn-cancel" id="modal-add-cancel">Скасувати</button>
+        <button class="btn-save"   id="modal-add-save">Зберегти</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Досягнення (milestone) -->
+  <div class="modal-overlay modal-center" id="modal-milestone">
+    <div class="modal modal-pop">
+      <div class="ms-icon" id="ms-icon">🎉</div>
+      <h2 id="ms-title">Досягнення!</h2>
+      <p id="ms-sub" class="ms-sub"></p>
+      <div class="science-box" id="ms-science"></div>
+      <button class="btn-save ms-ok-btn" id="ms-ok">Чудово! 🚀</button>
+    </div>
+  </div>
+
+  <!-- Modal: Рекомендація нової звички -->
+  <div class="modal-overlay modal-center" id="modal-suggest">
+    <div class="modal modal-pop">
+      <div class="ms-icon">🔬</div>
+      <h2>Сформуй нову звичку!</h2>
+      <p class="ms-sub">На основі наукових досліджень — вибери одну:</p>
+      <div id="suggest-list"></div>
+      <div class="modal-buttons">
+        <button class="btn-cancel" id="suggest-skip">Пізніше</button>
+        <button class="btn-save"   id="suggest-add">Додати!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Конфеті -->
+  <div id="confetti-ct" style="position:fixed;inset:0;pointer-events:none;z-index:999;overflow:hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

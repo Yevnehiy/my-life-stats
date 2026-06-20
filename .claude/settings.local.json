@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(git config --global user.name)",
+      "PowerShell(git config --global user.email)",
+      "PowerShell(git config --global user.name \"Yevnehiy\")",
+      "PowerShell(git config --global user.email \"138243dd@gmail.com\")"
+    ]
+  }
+}
